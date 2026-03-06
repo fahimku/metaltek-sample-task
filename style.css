@@ -1,0 +1,339 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  background: #f4f6fb;
+}
+
+.section {
+  min-height: 75vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  text-align: center;
+  padding: 2rem;
+}
+
+.section h1 {
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+.section p {
+  font-size: 1rem;
+  opacity: 0.9;
+}
+
+.section--top {
+  background-color: #c0392b;
+}
+
+.section--bottom {
+  background-color: #2980b9;
+}
+
+/* ----- Card section: right after Top Section; cards move right→center; after all cards, Bottom Section shows ----- */
+.horizontal-scroll-section {
+  position: relative;
+  min-height: 100vh;
+  background: #ffffff;
+}
+
+.horizontal-scroll-pin {
+  position: sticky;
+  top: 0;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  display: block;
+}
+
+/* Cladding intro */
+.cladding-intro {
+  position: absolute;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(980px, 92vw);
+  text-align: center;
+  color: #fff;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.cladding-intro__label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  margin-bottom: 0.5rem;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.cladding-intro__title {
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.75rem;
+  max-width: 24ch;
+  margin-left: auto;
+  margin-right: auto;
+  opacity: 0;
+  transform: translateY(24px);
+}
+
+.cladding-intro__desc {
+  font-size: clamp(0.95rem, 1.5vw, 1.1rem);
+  max-width: 46ch;
+  margin: 0 auto;
+  line-height: 1.5;
+  opacity: 0;
+  transform: translateY(20px);
+}
+
+.horizontal-scroll-track {
+  height: 100%;
+  width: max-content;
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  padding: 140px 5vw 2rem;
+  will-change: transform;
+}
+
+/* Product card */
+.product-card {
+  flex-shrink: 0;
+  width: 85vw;
+  max-width: 720px;
+  height: 75vh;
+  max-height: 520px;
+  background: #fff;
+  border: 1px solid #e0e4e8;
+  border-radius: 8px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  position: relative;
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+  isolation: isolate;
+  opacity: 0;
+  transform: translateY(60px);
+}
+
+/* First card visible and centered from the start */
+.horizontal-scroll-track .product-card:first-child {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Disable hover styling – keep card static */
+.product-card:hover {
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.product-card::before,
+.product-card::after {
+  content: none;
+}
+
+/* Old blue-side nodes are kept in HTML, but hidden */
+.product-card__blue-side {
+  display: none;
+}
+
+.product-card__content {
+  flex: 1;
+  display: flex;
+  gap: 2rem;
+  padding: 2.5rem 2.5rem 4rem;
+  min-height: 0;
+  background: #fff;
+  border-radius: 8px;
+}
+
+.product-card__text {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.product-card__title {
+  font-size: clamp(1.1rem, 2.2vw, 1.5rem);
+  font-weight: 700;
+  color: #111;
+  line-height: 1.25;
+  margin-bottom: 1rem;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.product-card__title span {
+  display: block;
+  color: #2e71b2;
+  font-size: clamp(1.4rem, 3vw, 2rem);
+  font-weight: 800;
+  margin-top: 0.15em;
+}
+
+.product-card__desc {
+  font-size: clamp(0.9rem, 1.2vw, 1rem);
+  color: #222;
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.product-card__label {
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #666;
+  margin-bottom: 0.5rem;
+}
+
+.product-card__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.product-card__tags span {
+  display: inline-block;
+  padding: 0.4rem 1rem;
+  background: #eef2f7;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  color: #111;
+  border: 1px solid #d7dde5;
+}
+
+.product-card__visual {
+  flex: 0 0 42%;
+  min-width: 220px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__illustration {
+  position: relative;
+  width: 100%;
+}
+
+.product-card__placeholder {
+  width: 100%;
+  height: 220px;
+  background: linear-gradient(145deg, #e8eef5 0%, #d0dae6 100%);
+  border-radius: 8px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-card__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: #f4f7fb;
+}
+
+.product-card__anno {
+  position: absolute;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #2e71b2;
+  font-style: italic;
+}
+
+.product-card__anno::before {
+  content: "↪";
+  margin-right: 0.25rem;
+  font-style: normal;
+}
+
+.product-card__anno--tr {
+  top: -4px;
+  right: 0;
+}
+
+.product-card__anno--bl {
+  bottom: 14px;
+  left: 0;
+}
+
+.product-card__anno--br {
+  bottom: -6px;
+  right: 0;
+}
+
+.product-card__arrow {
+  position: absolute;
+  bottom: 1.5rem;
+  right: 1.5rem;
+  width: 48px;
+  height: 48px;
+  background: #fff;
+  border: 2px solid #111;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s;
+  z-index: 2;
+}
+
+.product-card__arrow::after {
+  content: "";
+  width: 10px;
+  height: 10px;
+  border-right: 2px solid #111;
+  border-bottom: 2px solid #111;
+  transform: rotate(-45deg);
+  margin-left: -2px;
+  transition: border-color 0.2s;
+}
+
+.product-card__arrow:hover {
+  background: #2e71b2;
+  border-color: #2e71b2;
+}
+
+.product-card__arrow:hover::after {
+  border-color: #fff;
+}
+
+@media (max-width: 860px) {
+  .product-card__content {
+    flex-direction: column;
+    padding: 1.5rem 1.5rem 4rem;
+  }
+
+  .product-card__visual {
+    flex: 0 0 auto;
+    min-width: 0;
+  }
+
+  .product-card__placeholder {
+    height: 200px;
+  }
+}
